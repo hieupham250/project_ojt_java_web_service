@@ -1,0 +1,35 @@
+package ra.edu.controller;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import ra.edu.dto.request.*;
+import ra.edu.dto.response.BaseResponse;
+import ra.edu.dto.response.JWTResponse;
+import ra.edu.service.AuthService;
+
+import java.time.LocalDateTime;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+public class AuthController {
+    @Autowired
+    private AuthService authService;
+
+    @PostMapping("/login")
+    public ResponseEntity<BaseResponse<JWTResponse>> login(@RequestBody UserLogin userLogin){
+        return new ResponseEntity<>(
+                new BaseResponse<>(
+                        true,
+                        "Đăng nhập thành công",
+                        authService.login(userLogin),
+                        null,
+                        LocalDateTime.now()
+                ),
+                HttpStatus.OK
+        );
+    }
+}
